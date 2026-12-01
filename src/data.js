@@ -71,7 +71,7 @@ export const projects = [
     category: 'AI Film',
     year: '2025',
     role: 'Kling · Seedance · Grade',
-    color: '#FF4D2E',
+    color: '#2BFF88',
     preview: '',
     video: '',
     embed: '',
