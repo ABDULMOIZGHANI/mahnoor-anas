@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { Footage, Hud } from './ui.jsx'
-import { profile } from '../data.js'
+import { categories, profile, projects } from '../data.js'
 
 export default function Reel({ onPlay }) {
   const ref = useRef(null)
@@ -13,10 +13,12 @@ export default function Reel({ onPlay }) {
     <section className="reel" id="reel" ref={ref}>
       <div className="reel__head mono">
         <span>AI Showreel</span>
-        <span className="muted">2026 — 01:30</span>
+        <span className="muted">
+          {projects.length} ads · {categories.length} formats
+        </span>
       </div>
-      <motion.div className="reel__frame" style={{ scale, clipPath: clip }} data-cursor="Play" onClick={onPlay}>
-        <Footage color="#161618" video={profile.showreel.video} playing />
+      <motion.div className="reel__frame" style={{ scale, clipPath: clip }} data-cursor={profile.showreel.video ? 'Play' : 'Watch'} onClick={onPlay}>
+        <Footage color="#161618" video={profile.showreel.loop || profile.showreel.video} poster={profile.showreel.poster} playing />
         <Hud active left="REC" right="4K · 25P" />
         <div className="reel__title">
           Show<span className="serif">reel</span>

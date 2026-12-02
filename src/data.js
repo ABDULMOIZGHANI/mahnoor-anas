@@ -10,14 +10,16 @@ export const profile = {
   role: 'AI Video Editor',
   expertise: 'Higgsfield · Seedance · Kling',
   years: 5,
-  email: 'hello@mahnooranas.com', // PLACEHOLDER
+  email: 'mahnooranas014@gmail.com',
   location: 'Remote — worldwide', // PLACEHOLDER
   availability: 'Available for new projects',
   intro:
     'AI video editor crafting UGC ads, Pixar-style animations, AI films and AI dramas with Higgsfield, Seedance and Kling. Five years in the edit, four languages.',
   // Showreel: give either a direct video file (e.g. /videos/reel.mp4 placed in /public/videos)
   // or an embed link (YouTube: https://www.youtube.com/embed/ID  ·  Vimeo: https://player.vimeo.com/video/ID)
-  showreel: { video: '', embed: '' }, // PLACEHOLDER
+  // loop = silent montage that plays inside the showreel frame (built from the ads below).
+  // Add a full showreel with sound as video (/videos/reel.mp4) or embed (YouTube / Vimeo) to make it open in the player.
+  showreel: { loop: '/videos/reel-loop.mp4', poster: '/posters/reel-loop.webp', video: '', embed: '' },
   socials: [
     { label: 'Instagram', href: '#' }, // PLACEHOLDER
     { label: 'TikTok', href: '#' },
@@ -38,77 +40,42 @@ export const stats = [
 // The AI engines shown in the "Toolkit" strip and the hero.
 export const engines = ['Higgsfield', 'Seedance', 'Kling']
 
-// color = flat colour of the frame shown until a real preview/poster is added.
-// preview = short muted loop that plays on hover (e.g. /videos/glow.mp4)
-// video / embed = what opens in the player when the card is clicked
-// All project titles/clients below are PLACEHOLDERS — replace with real work.
+// Category filters shown above the work grid (in this order).
+export const categories = ['AI UGC', 'AI Story', 'Pixar 3D', 'Podcast', 'Beauty', 'E-com', 'UGC', 'Short-form', 'TikTok', 'VSL']
+
+// Each project has three files in /public, all named after its slug:
+//   /videos/<slug>.mp4    full ad (720p, compressed)  -> opens in the player
+//   /previews/<slug>.mp4  6 s muted loop              -> plays on hover
+//   /posters/<slug>.webp  still frame                 -> shown before hover
+// w / h = original frame size (sets the player shape), duration in seconds, lang = optional market badge.
+const item = (slug, title, client, category, w, h, duration, lang = '') => ({
+  slug, title, client, category, w, h, duration, lang,
+  video: `/videos/${slug}.mp4`,
+  preview: `/previews/${slug}.mp4`,
+  poster: `/posters/${slug}.webp`,
+})
+
 export const projects = [
-  {
-    title: 'Glow in 7 Days',
-    client: 'Skincare brand — AI UGC ad',
-    category: 'UGC Ad',
-    year: '2026',
-    role: 'Seedance · Edit · Captions',
-    color: '#1C1C1F',
-    preview: '',
-    video: '',
-    embed: '',
-  },
-  {
-    title: 'Bubbles & the Moon',
-    client: 'Kids brand — animated ad',
-    category: 'Pixar-style',
-    year: '2026',
-    role: 'Higgsfield · Kling · Sound',
-    color: '#E9E4DA',
-    preview: '',
-    video: '',
-    embed: '',
-  },
-  {
-    title: 'The Last Signal',
-    client: 'Sci-fi short film',
-    category: 'AI Film',
-    year: '2025',
-    role: 'Kling · Seedance · Grade',
-    color: '#2BFF88',
-    preview: '',
-    video: '',
-    embed: '',
-  },
-  {
-    title: 'Married to a Stranger',
-    client: 'Vertical AI drama — Ep. 1–10',
-    category: 'AI Drama',
-    year: '2026',
-    role: 'Higgsfield · Edit · Voice',
-    color: '#2A2723',
-    preview: '',
-    video: '',
-    embed: '',
-  },
-  {
-    title: 'Real Talk Hook',
-    client: 'Supplement brand — paid social',
-    category: 'UGC Ad',
-    year: '2025',
-    role: 'Seedance · Hooks · Motion',
-    color: '#E9E4DA',
-    preview: '',
-    video: '',
-    embed: '',
-  },
-  {
-    title: 'Four Tongues',
-    client: 'One ad, four languages',
-    category: 'UGC Ad',
-    year: '2025',
-    role: 'Localised EN / FR / NL / DE',
-    color: '#1C1C1F',
-    preview: '',
-    video: '',
-    embed: '',
-  },
+  item('facial-roller', 'Facial Roller', 'Skincare device · AI creator, before / after', 'AI UGC', 1080, 1920, 30.7),
+  item('nymera-calmrise', 'Nymera CalmRise', 'Wake-up wearable · AI UGC story ad', 'AI UGC', 1080, 1920, 69.8),
+  item('resilia-story', 'Resilia — “The Phone Call”', 'Aged garlic supplement · AI drama ad', 'AI Story', 1080, 1920, 308.2),
+  item('everwell-story', 'Everwell — “I Was Up”', 'Men’s health supplement · AI story ad', 'AI Story', 1080, 1390, 162.4),
+  item('skin-ingredients', 'Talking Ingredients', 'Anti-ageing serum · Pixar-style 3D ad', 'Pixar 3D', 1000, 1776, 51.2),
+  item('lukas-3d', '“The Man I Was”', 'Wellness cleanse · Pixar-style 3D story', 'Pixar 3D', 1080, 1920, 107.0),
+  item('everwell-podcast', 'The Doctor’s Podcast', 'Everwell · AI podcast ad', 'Podcast', 1080, 1920, 236.0),
+  item('joanna-podcast', 'Trust — Joanna', 'AI podcast creator · trust hook', 'Podcast', 1080, 1920, 19.0),
+  item('neome-wand', 'NEOME Light Wand', 'Red-light skincare · beauty UGC', 'Beauty', 1080, 1920, 27.0),
+  item('luuma-mask', 'LUUMA Collagen Mask', 'Sheet mask · beauty ad for Germany', 'Beauty', 1080, 1920, 50.0, 'DE'),
+  item('lightsaber', 'Lightsaber 3.0', 'Saber Masters · e-com product ad', 'E-com', 1080, 1350, 36.0),
+  item('petes-pasta', 'Pete’s Pasta', 'Low-carb pasta · e-com ad', 'E-com', 1080, 1920, 35.0),
+  item('vetpets-wipes', 'Vetpets FreshWipes', 'Pet dental care · UGC ad', 'UGC', 1080, 1350, 50.0),
+  item('tree-of-life', 'Tree of Life', 'Handmade wall art · UGC ad', 'UGC', 1080, 1350, 37.0),
+  item('nad-story', 'NAD+ — “Exhaustion”', 'Energy supplement · short-form story', 'Short-form', 1080, 1440, 60.0),
+  item('puffle-quilt', 'Puffle Adventure Quilt', 'Outdoor gear · short-form ad', 'Short-form', 1080, 1350, 57.0),
+  item('airtag', 'Car Tracker', 'Car security · TikTok ad for Germany', 'TikTok', 1440, 2560, 37.0, 'DE'),
+  item('toothpaste', 'Fluoride-free Toothpaste', 'Oral care · TikTok ad', 'TikTok', 720, 1280, 28.0),
+  item('eyepods-vsl', 'Eyepods', 'Under-eye patches · video sales letter', 'VSL', 1080, 1350, 261.0),
+  item('glumi-vsl', 'Glumi Soap', 'Body-care soap · AI video sales letter', 'VSL', 1080, 1934, 326.0),
 ]
 
 export const languages = [

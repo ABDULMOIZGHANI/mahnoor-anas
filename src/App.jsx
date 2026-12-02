@@ -15,7 +15,7 @@ import Process from './components/Process.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import Player from './components/Player.jsx'
-import { profile, tools } from './data.js'
+import { categories, profile, tools } from './data.js'
 
 function ScrollBar() {
   const { scrollYProgress } = useScroll()
@@ -64,10 +64,16 @@ export default function App() {
       <Nav scrollTo={scrollTo} ready={loaded} />
       <main>
         <Hero ready={loaded} scrollTo={scrollTo} />
-        <Reel onPlay={() => setPlaying({ title: 'Showreel 2026', ...profile.showreel, color: '#161618' })} />
-        <Marquee items={['AI UGC Ads', 'Pixar-style 3D', 'AI Films', 'AI Drama', 'Higgsfield', 'Seedance', 'Kling']} />
+        <Reel
+          onPlay={() =>
+            profile.showreel.video || profile.showreel.embed
+              ? setPlaying({ item: { title: 'Showreel 2026', ...profile.showreel, color: '#161618' }, list: [] })
+              : scrollTo('#work')
+          }
+        />
+        <Marquee items={[...categories, 'Higgsfield', 'Seedance', 'Kling']} />
         <About />
-        <Work onOpen={setPlaying} scrollTo={scrollTo} />
+        <Work onOpen={(item, list) => setPlaying({ item, list })} />
         <Languages />
         <Services />
         <Process />
@@ -77,7 +83,16 @@ export default function App() {
       <div className="footer-wrap">
         <Footer scrollTo={scrollTo} />
       </div>
-      <AnimatePresence>{playing && <Player item={playing} onClose={() => setPlaying(null)} />}</AnimatePresence>
+      <AnimatePresence>
+        {playing && (
+          <Player
+            item={playing.item}
+            list={playing.list}
+            onClose={() => setPlaying(null)}
+            onChange={(item) => setPlaying((p) => ({ ...p, item }))}
+          />
+        )}
+      </AnimatePresence>
     </>
   )
 }

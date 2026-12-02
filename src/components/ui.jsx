@@ -96,8 +96,8 @@ export function Footage({ color = '#1C1C1F', video, poster, playing = false, lab
   }, [playing])
   return (
     <div className={`footage ${isLight(color) ? 'is-light' : ''} ${playing ? 'is-playing' : ''}`} style={{ '--bg': color }}>
-      {poster && <img src={poster} alt="" />}
-      {video && <video ref={vref} src={video} muted loop playsInline preload="metadata" />}
+      {poster && <img src={poster} alt="" loading="lazy" decoding="async" />}
+      {video && <video ref={vref} src={video} muted loop playsInline preload="none" />}
       {!video && !poster && label && <span className="footage__label serif">{label}</span>}
       <span className="footage__scrub">
         <i />
