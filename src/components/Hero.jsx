@@ -49,7 +49,7 @@ export default function Hero({ ready, scrollTo }) {
           </motion.div>
           <motion.div {...fade(1.1)}>
             <span className="muted">Languages</span>
-            <span>EN · FR · NL · DE</span>
+            <span>EN · FR · DE · KO</span>
           </motion.div>
           <motion.div {...fade(1.2)} className="hero__status">
             <span className="pulse" />

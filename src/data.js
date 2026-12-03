@@ -29,7 +29,7 @@ export const profile = {
 }
 
 export const about =
-  'I turn prompts into *stories.* Five years of editing taught me rhythm, emotion and pace — now I direct AI to do the same. With Higgsfield, Seedance and Kling I build UGC ads, Pixar-style animations, AI films and AI dramas that feel *real,* and I deliver them in English, French, Dutch and German so they land in *every* market.'
+  'I turn prompts into *stories.* Five years of editing taught me rhythm, emotion and pace — now I direct AI to do the same. With Higgsfield, Seedance and Kling I build UGC ads, Pixar-style animations, AI films and AI dramas that feel *real,* and I deliver them in English, French, German and Korean so they land in *every* market.'
 
 export const stats = [
   { value: 5, suffix: '+', label: 'Years in the edit' },
@@ -81,8 +81,8 @@ export const projects = [
 export const languages = [
   { code: 'EN', name: 'English', hello: 'Hello.' },
   { code: 'FR', name: 'Français', hello: 'Bonjour.' },
-  { code: 'NL', name: 'Nederlands', hello: 'Hoi.' },
   { code: 'DE', name: 'Deutsch', hello: 'Guten Tag.' },
+  { code: 'KO', name: '한국어', hello: '안녕하세요.' },
 ]
 
 export const services = [
@@ -113,8 +113,8 @@ export const services = [
   },
   {
     title: 'Edit, Sound & Localisation',
-    text: 'Pacing, music, SFX, voice-over and subtitles — and native versions in English, French, Dutch and German from one master edit.',
-    tags: ['EN', 'FR', 'NL', 'DE'],
+    text: 'Pacing, music, SFX, voice-over and subtitles — and native versions in English, French, German and Korean from one master edit.',
+    tags: ['EN', 'FR', 'DE', 'KO'],
   },
 ]
 
