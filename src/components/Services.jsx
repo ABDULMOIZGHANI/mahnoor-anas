@@ -8,7 +8,7 @@ export default function Services() {
   return (
     <section className="services section" id="services">
       <div className="section__head">
-        <Label index={4}>Services</Label>
+        <Label index={3}>Services</Label>
         <Reveal as="h2" className="h2" text="From prompt to *final* cut." />
       </div>
       <ul className="svc">

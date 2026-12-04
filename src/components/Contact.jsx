@@ -39,7 +39,7 @@ export default function Contact() {
 
   return (
     <section className="contact section" id="contact">
-      <Label index={6}>Contact</Label>
+      <Label index={5}>Contact</Label>
       <h2 className="contact__title">
         <Reveal text="Got footage?" />
         <br />

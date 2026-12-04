@@ -6,7 +6,7 @@ export default function Process() {
   return (
     <section className="process section">
       <div className="section__head">
-        <Label index={5}>Process</Label>
+        <Label index={4}>Process</Label>
         <Reveal as="h2" className="h2" text="From idea to *upload.*" />
       </div>
       <div className="process__grid">
